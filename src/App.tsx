@@ -1,33 +1,23 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useEffect, useState } from "react"
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [timer, setTimer] = useState(0);
+
+  useEffect(() => {
+    console.log('useeffect is called');
+    window.setInterval(() => {
+      setTimer(prev => prev - 1);
+    }, 1000)
+  }, [])
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <h1>My Pomodoro Timer</h1>
+      <p>集中力を高める、時間管理テクニックです ⏰<br />
+        25分間の作業と、5分間の休憩を繰り返し、生産性を向上させましょう！</p>
+      <div>{timer}</div>
+      <button>再生する</button>
+      <button>停止する</button>
     </>
   )
 }
